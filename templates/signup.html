@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - AuthApp{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="card card-narrow">
+
+  <div class="ig-form-section">
+    <div class="mobile-brand-logo">AuthApp</div>
+    <h2 class="card-title">Create Account</h2>
+    <form method="POST" action="{{ url_for('signup') }}" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          placeholder="Username"
+          autocomplete="username"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Password"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign up</button>
+    </form>
+    <p class="card-footer-text">
+      Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+    </p>
+  </div>
+
+  <div class="ig-bottom">
+    <a href="{{ url_for('login') }}" class="ig-signup-btn">Log in instead</a>
+    <p class="ig-meta">AuthApp</p>
+  </div>
+
+</div>
+{% endblock %}

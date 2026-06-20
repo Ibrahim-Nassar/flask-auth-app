@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Login - AuthApp{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="card card-narrow ig-login">
+
+  <div class="ig-lang">English (US)</div>
+
+  <div class="ig-form-section">
+    <h2 class="card-title">Sign In</h2>
+    <form method="POST" action="{{ url_for('login') }}" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          placeholder="Username, email or mobile number"
+          autocomplete="username"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+    <a href="#" class="ig-forgot">Forgot password?</a>
+    <p class="card-footer-text">
+      Don&rsquo;t have an account? <a href="{{ url_for('signup') }}">Sign up</a>
+    </p>
+  </div>
+
+  <div class="ig-bottom">
+    <a href="{{ url_for('signup') }}" class="ig-signup-btn">Create new account</a>
+    <div class="ig-meta">
+      <svg class="ig-meta-logo" viewBox="0 0 80 40" width="20" height="10" aria-hidden="true">
+        <path d="M20 8 C8 8 4 32 18 32 C30 32 34 12 40 12 C46 12 50 32 62 32 C76 32 72 8 60 8 C48 8 46 28 40 28 C34 28 32 8 20 8 Z" fill="#b0b3b8"/>
+      </svg>
+      <span>Meta</span>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

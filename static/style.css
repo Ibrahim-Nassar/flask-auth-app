@@ -1,0 +1,529 @@
+﻿/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg:        #f4f6fb;
+  --color-surface:   #ffffff;
+  --color-border:    #dde1ea;
+  --color-primary:   #4f46e5;
+  --color-primary-h: #4338ca;
+  --color-danger:    #dc2626;
+  --color-danger-h:  #b91c1c;
+  --color-success:   #16a34a;
+  --color-warning:   #d97706;
+  --color-info:      #0891b2;
+  --color-text:      #1e293b;
+  --color-muted:     #64748b;
+  --radius:          8px;
+  --shadow:          0 2px 12px rgba(0,0,0,.08);
+  --font:            'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============================================================
+   Navbar
+   ============================================================ */
+.navbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: .9rem;
+}
+
+.nav-user { color: var(--color-muted); }
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  flex: 1;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+}
+
+/* ============================================================
+   Flash Messages
+   ============================================================ */
+.flash-messages { margin-bottom: 1.25rem; }
+
+.alert {
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: .5rem;
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.alert-success { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.alert-danger  { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.alert-info    { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+
+/* ============================================================
+   Card
+   ============================================================ */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.card-narrow {
+  max-width: 420px;
+  margin: 3rem auto;
+}
+
+.card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.card-footer-text {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: .88rem;
+  color: var(--color-muted);
+}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 600;
+  font-size: .88rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.form-control {
+  width: 100%;
+  padding: .65rem .9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: .95rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79,70,229,.15);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-block;
+  padding: .6rem 1.25rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background .2s, transform .1s;
+  text-decoration: none;
+}
+
+.btn:active { transform: scale(.97); }
+
+.btn-primary  { background: var(--color-primary);  color: #fff; }
+.btn-primary:hover  { background: var(--color-primary-h); text-decoration: none; color: #fff; }
+
+.btn-secondary { background: #e0e7ff; color: var(--color-primary); }
+.btn-secondary:hover { background: #c7d2fe; text-decoration: none; }
+
+.btn-danger   { background: var(--color-danger);   color: #fff; }
+.btn-danger:hover   { background: var(--color-danger-h); text-decoration: none; color: #fff; }
+
+.btn-outline {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  padding: .35rem .85rem;
+  border-radius: var(--radius);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.btn-outline:hover { background: #ede9fe; text-decoration: none; }
+
+.btn-block { width: 100%; display: block; margin-top: 1.25rem; padding: .75rem; font-size: 1rem; }
+
+/* ============================================================
+   User Info Card (dashboard)
+   ============================================================ */
+.user-info {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label { font-size: .85rem; color: var(--color-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.info-value { font-weight: 600; }
+
+.action-row { margin-top: 1rem; }
+
+/* ============================================================
+   Badges
+   ============================================================ */
+.badge {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.badge-admin   { background: #ede9fe; color: #6d28d9; }
+.badge-user    { background: #e0f2fe; color: #0369a1; }
+.badge-success { background: #dcfce7; color: #15803d; }
+.badge-fail    { background: #fee2e2; color: #b91c1c; }
+
+.badge-count {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: .1rem .5rem;
+  font-size: .7rem;
+  font-weight: 700;
+  margin-left: .4rem;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   Sections (Admin)
+   ============================================================ */
+.section { margin-bottom: 2.5rem; }
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: .9rem;
+  color: var(--color-text);
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: .88rem;
+}
+
+.data-table th {
+  background: #f1f5f9;
+  padding: .75rem 1rem;
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: .7rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table tbody tr:hover { background: #f8fafc; }
+
+.row-success td:first-child { border-left: 3px solid var(--color-success); }
+.row-fail    td:first-child { border-left: 3px solid var(--color-danger); }
+
+.mono { font-family: 'Consolas', 'Courier New', monospace; font-size: .82rem; }
+.ua-cell { max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-muted); font-size: .8rem; }
+.empty { text-align: center; color: var(--color-muted); padding: 2rem; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: .8rem;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* ============================================================
+   Hamburger Button  (hidden on desktop)
+   ============================================================ */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: .4rem;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 4px;
+}
+.hamburger:hover { background: #f1f5f9; }
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: all .25s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile-only elements — hidden on desktop */
+.mobile-brand-logo { display: none; }
+.ig-lang           { display: none; }
+.ig-forgot         { display: none; }
+.ig-signup-btn     { display: none; }
+.ig-bottom         { display: none; }
+.ig-meta           { display: none; }
+
+/* ============================================================
+   Mobile  ≤ 640px — General (dashboard, admin, etc.)
+   ============================================================ */
+@media (max-width: 640px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.5rem 1.25rem;
+    gap: 1rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    z-index: 99;
+  }
+  .nav-links.open { display: flex; }
+
+  .container { padding: 0 1rem; }
+}
+
+/* ============================================================
+   Mobile  ≤ 640px — Login page: exact Instagram replica
+   ============================================================ */
+@media (max-width: 640px) {
+
+  /* ── Page shell: dark slate background ── */
+  .auth-page            { background: #1b2730; }
+  .auth-page .navbar    { display: none; }
+  .auth-page .container { background: #1b2730; padding: 0; max-width: 100%; }
+  .auth-page .footer    { display: none; }
+
+  /* ── Full-screen layout: lang top / form / CTA pinned bottom ── */
+  .auth-page .card-narrow {
+    max-width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: #1b2730;
+    padding: 1.25rem 1.4rem 1.75rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── "English (US)" language selector ── */
+  .ig-lang {
+    display: block;
+    text-align: center;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #c2cbd2;
+    margin-bottom: 1.75rem;
+  }
+
+  /* ── Top section wrapper ── */
+  .ig-form-section { display: flex; flex-direction: column; }
+
+  /* Hidden brand / heading — exact replica has no logo */
+  .mobile-brand-logo,
+  .auth-page .card-title { display: none; }
+
+  /* ── Inputs: transparent fill, hairline border, rounded ── */
+  .auth-page .form-group { margin-bottom: .75rem; }
+  .auth-page .form-group label { display: none; }
+  .auth-page .form-control {
+    font-size: 16px;
+    padding: 1rem 1rem;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid #3a4750;
+    color: #fff;
+  }
+  .auth-page .form-control::placeholder { color: #8d97a0; font-weight: 400; }
+  .auth-page .form-control:focus {
+    background: transparent;
+    border-color: #5a6770;
+    box-shadow: none;
+  }
+
+  /* ── "Log in" — solid blue pill ── */
+  .auth-page .btn-primary {
+    background: #1877f2;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    padding: 1rem;
+    margin-top: .35rem;
+  }
+  .auth-page .btn-primary:hover { background: #1877f2; color: #fff; text-decoration: none; }
+
+  /* ── "Forgot password?" — bold white, centered ── */
+  .ig-forgot {
+    display: block;
+    text-align: center;
+    font-size: .92rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 1.4rem;
+    text-decoration: none;
+  }
+  .ig-forgot:hover { text-decoration: none; }
+
+  /* Hide desktop-only footer link */
+  .auth-page .card-footer-text { display: none; }
+
+  /* ── Bottom section: pinned CTA + Meta logo ── */
+  .ig-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  /* "Create new account" — outlined blue pill ── */
+  .ig-signup-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #4a9bf5;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: .9rem 1rem;
+    border: 1px solid #38597f;
+    border-radius: 12px;
+    text-decoration: none;
+    background: transparent;
+  }
+  .ig-signup-btn:hover { background: transparent; text-decoration: none; }
+
+  /* ── "∞ Meta" footer ── */
+  .ig-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    font-size: .92rem;
+    font-weight: 600;
+    color: #b0b3b8;
+  }
+  .ig-meta-logo { display: block; }
+
+  /* ── Dark flash alerts ── */
+  .auth-page .flash-messages { padding: 0 0 1rem; }
+  .auth-page .alert-success { background: #0a2d18; color: #4ade80; border-color: #166534; }
+  .auth-page .alert-danger  { background: #2d0a0a; color: #f87171; border-color: #991b1b; }
+  .auth-page .alert-warning { background: #2d1f0a; color: #fbbf24; border-color: #92400e; }
+  .auth-page .alert-info    { background: #0a1a2d; color: #60a5fa; border-color: #1e40af; }
+}
